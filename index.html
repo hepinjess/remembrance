@@ -162,9 +162,9 @@ img,video{max-width:100%}
 .pz .phead{display:grid;grid-template-columns:7fr 5fr;gap:32px;align-items:end;margin-bottom:64px}
 .pz .phead .ps{margin-top:14px}
 .pz .pfig{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px}
-.pz .ptable{display:flex;background:#4A5A66;color:#F2EAD6}
-.pz .ptable img{display:block;width:44%;height:auto;min-height:500px;contain:size;object-fit:cover;object-position:center 45%}
-.pz .ptable>div{flex:1;padding:72px clamp(32px,6.5vw,104px);display:flex;flex-direction:column;justify-content:center}
+.pz .ptable{display:flex;align-items:center;background:#4A5A66;color:#F2EAD6;padding:72px max(24px,calc((100% - 1320px) / 2))}
+.pz .ptable img{display:block;flex:none;width:30%;height:auto;aspect-ratio:1/1;object-fit:cover;object-position:center 62%}
+.pz .ptable>div{flex:1;padding:0 0 0 clamp(32px,7vw,112px);display:flex;flex-direction:column;justify-content:center}
 .pz .ptable .pk{color:#E6DCC6}.pz .ptable h3{margin-bottom:32px}.pz .ptable p+p{margin-top:16px}
 .pz .ptable>div>p{max-width:620px}
 .pz .pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:72px 40px}
@@ -188,8 +188,8 @@ img,video{max-width:100%}
 .pz .pb{padding:56px 22px}.pz .pb-top{padding-top:88px}.pz .pb-end{padding-bottom:72px}
 .pz .phead{display:block;margin-bottom:28px}.pz .phead p:not(.pk){font-size:15px;line-height:1.6}.pz .phead p.ps:not(.pk){font-size:13px;margin-top:8px}
 .pz h2{font-size:36px;margin-bottom:14px}.pz .pk{margin-bottom:12px}
-.pz .ptable{display:block}.pz .ptable img{width:100%;height:320px;min-height:0;contain:none;object-position:center 60%}
-.pz .ptable>div{display:block;padding:48px 22px 56px}.pz .ptable h3{font-size:28px;margin-bottom:18px}.pz .ptable p{font-size:15px;line-height:1.6}.pz .ptable p.pk{font-size:11px}.pz .ptable p+p{margin-top:12px}
+.pz .ptable{display:block;padding:48px 22px 56px}.pz .ptable img{width:100%;height:210px;aspect-ratio:auto;object-position:center 72%}
+.pz .ptable>div{display:block;padding:32px 0 0}.pz .ptable h3{font-size:28px;margin-bottom:18px}.pz .ptable p{font-size:15px;line-height:1.6}.pz .ptable p.pk{font-size:11px}.pz .ptable p+p{margin-top:12px}
 .pz .pgrid{display:flex;flex-direction:column;gap:0}
 .pz .ebhead{order:1;margin-bottom:28px}.pz .ebhead h3{font-size:24px}
 .pz .rooms{order:2;display:block;border-bottom:1px solid #3A4049;margin-bottom:36px}.pz .regbox{order:3;text-align:center}
