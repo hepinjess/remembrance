@@ -226,6 +226,48 @@ body:has(.mtoggle:checked) .ebbar,body:has(.vtoggle:checked) .ebbar{opacity:0;vi
 .ebbar p{flex:1;font-size:17px;line-height:1.15}.ebbar p span{display:block;margin:2px 0 0;font-size:15px}
 }
 @media (prefers-reduced-motion:reduce){.ebbar,.ebbar.on{transition:none}}
+
+/* calmer desktop scale, dates in the first view */
+@media (min-width: 821px){
+.theme{zoom:.85}
+.theme [style*="text-transform: uppercase"]:not(.regbtn),.pz .pk,.pz h4,.theme .pz .pk{font-size:13px !important}
+.theme [style*="font-size: 12px"]:not([style*="uppercase"]),.theme [style*="font-size: 13px"]:not([style*="uppercase"]),.pz .regbox .ps{font-size:15px !important}
+.theme [style*="font-size: 14px"]:not([style*="uppercase"]),.pz .ps{font-size:15.5px !important}
+.theme [style*="font-size: 15px"]:not([style*="uppercase"]),.pz .rd{font-size:16.5px !important}
+.theme [style*="font-size: 16px"]:not([style*="uppercase"]),.pz ul,.pz .psup{font-size:17.5px !important}
+.theme,.theme [style*="font-size: 17px"]:not([style*="uppercase"]){font-size:18.5px !important}
+.theme section#top{min-height:calc((100svh - 90px) / .85) !important;padding-top:32px !important;padding-bottom:36px !important;gap:20px !important}
+.theme h1.title{font-size:clamp(72px,min(11.5vw,21svh) / .85,168px) !important}
+.theme section#top>img{object-position:center 37% !important}
+.theme .hero-title{margin-top:0 !important}
+.theme .hero-title .retreat{margin-bottom:16px !important;font-size:26px !important}
+.theme section.dates{box-sizing:border-box;min-height:calc(136px / .85);padding-top:30px !important;padding-bottom:40px !important}
+.theme section.dates>div{width:100%;max-width:none !important;flex-wrap:nowrap !important;gap:40px !important;align-items:center !important}
+.theme section.dates>div>div{flex-wrap:nowrap !important;gap:clamp(36px,7vw,120px) !important}
+.theme section.dates p,.theme section.dates a{white-space:nowrap}
+.theme section.dates p[style*="clamp(30px"]{font-size:clamp(24px,2.9vw,34px) !important}
+}
+@media (max-width: 820px){
+.theme section#top{min-height:clamp(430px,100svh - 101px,633px) !important;padding:20px 22px 24px !important;gap:14px !important}
+.theme section#top>img{height:118% !important}
+.theme .hero-title{margin-top:10px !important}
+.theme p.retreat{margin-bottom:12px !important;font-size:16px !important}
+.theme .tagline{font-size:19px !important}
+.theme section.dates:not(#top):not([aria-label="Footage"]){padding-top:18px !important;padding-bottom:20px !important}
+.theme section.dates>div>a{display:none !important}
+.theme section.dates>div{gap:0 !important}
+.theme section.dates>div>div{display:grid !important;grid-template-columns:auto 1fr;gap:20px !important;width:100%}
+.theme .dates p[style*="clamp(30px"]{font-size:17px !important;line-height:1.25 !important;margin-top:3px !important}
+.theme .dates p[style*="uppercase"]{letter-spacing:.2em !important;font-size:10.5px !important}
+.ebbar{left:50%;right:auto;width:max-content;max-width:calc(100% - 24px);transform:translate(-50%,24px);background:#07508C;color:#fff;border-color:rgba(255,255,255,.4);padding:4px 0 4px 14px;gap:10px;box-shadow:0 6px 20px rgba(20,32,44,.3)}
+.ebbar.on{transform:translate(-50%,0)}
+.ebbar svg{width:22px;height:22px}
+.ebbar p{font-size:16px;line-height:1.1}.ebbar p span{font-size:13px;margin-top:1px;opacity:1}
+.ebbar a{background:#F0EADC;color:#07508C;text-decoration:none;font-weight:400;font-size:13px;line-height:1.2;border-radius:999px;padding:9px 14px}
+.ebbar a:hover{color:#07508C}
+.ebbar button{width:40px;height:44px;font-size:18px;opacity:1}
+}
+@media (max-width: 380px){.theme section#top{min-height:clamp(370px,100svh - 97px,633px) !important}.theme .dates p[style*="clamp(30px"]{font-size:15px !important}}
 </style>
 </head>
 <body>
@@ -676,8 +718,11 @@ if(!('IntersectionObserver' in window)){vs.forEach(go);return;}var io=new Inters
 var root=document.documentElement,bar=document.querySelector('.ebbar'),closed=false;
 if(Date.now()>=Date.parse('2027-02-02T00:00:00-07:00')){root.classList.add('eb-over');return}
 try{closed=sessionStorage.getItem('eb-closed')==='1'}catch(e){}
-var quiet=[document.getElementById('top'),document.querySelector('.dates'),document.getElementById('join'),document.querySelector('[aria-label="Join us"]')].filter(Boolean),seen=new Set();
-function show(){bar.classList.toggle('on',!closed&&!seen.size)}
+var third=[].find.call(document.querySelectorAll('[aria-label="The invitation"]'),function(x){return x.offsetParent}),past=false;
+var quiet=[document.getElementById('join'),document.querySelector('[aria-label="Join us"]')].filter(Boolean),seen=new Set();
+function show(){bar.classList.toggle('on',!closed&&past&&!seen.size)}
+function reach(){var p=!third||third.getBoundingClientRect().bottom<=innerHeight+2;if(p!==past){past=p;show()}}
+addEventListener('scroll',reach,{passive:true});addEventListener('resize',reach);reach();
 var io=new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?seen.add(e.target):seen.delete(e.target)});show()},{rootMargin:'-2px 0px -12% 0px'});
 quiet.forEach(function(s){io.observe(s)});
 bar.onclick=function(ev){
